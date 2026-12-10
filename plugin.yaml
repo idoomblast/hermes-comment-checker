@@ -1,0 +1,5 @@
+name: comment-checker
+version: 0.1.0
+description: Runs code-yeongyu/comment-checker on write_file and patch results and appends a compact comment review note for the model.
+provides_middleware:
+  - tool_execution

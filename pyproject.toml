@@ -1,0 +1,23 @@
+[project]
+name = "comment-checker"
+version = "0.1.0"
+description = "Hermes plugin that runs code-yeongyu/comment-checker on write_file and patch results"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[project.urls]
+Homepage = "https://github.com/idoomblast/hermes-comment-checker"
+Upstream = "https://github.com/code-yeongyu/go-claude-code-comment-checker"
+
+[tool.pytest.ini_options]
+# importlib mode: the plugin directory name contains a hyphen, so default prepend
+# mode imports __init__.py as an orphan package and its relative imports break.
+addopts = "--import-mode=importlib -p no:cacheprovider"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E9", "F", "W6"]
