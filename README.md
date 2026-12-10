@@ -78,16 +78,24 @@ Nama direktori harus `comment-checker` (hyphen), karena loader Hermes memakai na
 ### 3. Aktifkan
 
 ```bash
-hermes plugins show comment-checker    # cek middleware terdaftar
+hermes plugins show comment-checker    # status, source, isolation
 ```
 
-Plugin hanya dimuat di **gateway**, bukan di CLI/TUI satu-shot. Setelah mengubah kode plugin, reload tanpa memutus session:
+Plugin hanya dimuat di **gateway**, bukan di CLI/TUI satu-shot. Setelah mengubah kode plugin, kode lama tetap jalan sampai gateway melakukan re-discovery:
 
 ```bash
-hermes plugins enable comment-checker   # kirim reload-plugins ke gateway
+hermes plugins disable comment-checker && hermes plugins enable comment-checker
 ```
 
-Kalau gateway belum jalan, `hermes gateway restart`.
+Pasangan disable/enable itu yang memicu `reload-plugins` ke gateway tanpa memutus session. `hermes plugins enable` sendirian **tidak** me-reload apa pun kalau plugin sudah enabled, outputnya cuma "already enabled". Kalau gateway belum jalan atau reload ditolak, pakai `hermes gateway restart`.
+
+Untuk memastikan middleware terdaftar tanpa menebak dari `plugins show` (yang melaporkan `Listens: (none)` karena middleware bukan hook):
+
+```bash
+hermes plugins validate ~/.hermes/plugins/comment-checker
+```
+
+Harus ada baris `✓ declared middleware — matches registrations`.
 
 ## Verifikasi
 
